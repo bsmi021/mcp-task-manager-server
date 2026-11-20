@@ -8,9 +8,10 @@
     "start": "node dist/server.js",
     "build": "tsc && copyfiles -f src/db/*.sql dist/db",
     "dev": "nodemon --watch src --ext ts --exec \"node --loader ts-node/esm src/server.ts\"",
+    "checkpoint": "node scripts/checkpoint-database.mjs",
     "lint": "eslint . --ext .ts",
     "format": "prettier --write \"src/**/*.ts\"",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "npm run build && node scripts/test-cancelled-status.mjs && node scripts/test-report-filter.mjs && node scripts/test-list-projects.mjs",
     "prepare": "husky install || true"
   },
   "keywords": [
